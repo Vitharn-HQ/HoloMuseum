@@ -1,10 +1,10 @@
 import React, { useState, useEffect } from 'react'
 import { motion } from 'framer-motion'
-import { Museum, Clock, Globe, Users, Star, Play, RotateCcw, Eye, BookOpen } from 'lucide-react'
+import { Landmark as Museum, Clock, Globe, Users, Star, Play, RotateCcw, Eye, BookOpen } from 'lucide-react'
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, AreaChart, Area, PieChart, Pie, Cell } from 'recharts'
 import axios from 'axios'
 
-const API_URL = 'http://localhost:8009'
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:8009'
 
 function App() {
   const [artifacts, setArtifacts] = useState([])
