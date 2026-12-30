@@ -234,7 +234,6 @@ function App() {
                 cx="50%"
                 cy="50%"
                 labelLine={false}
-                label={({ name, percent }) => `${name} ${(percent * 100).toFixed(0)}%`}
                 outerRadius={80}
                 fill="#8884d8"
                 dataKey="value"
@@ -246,6 +245,14 @@ function App() {
               <Tooltip contentStyle={{ backgroundColor: '#0a0a0f', border: '1px solid #f59e0b' }} />
             </PieChart>
           </ResponsiveContainer>
+          <ul aria-label="Collection era percentages" className="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-3 text-sm">
+            {eraData.map((era, index) => (
+              <li key={era.name} className="flex min-w-0 items-center gap-2">
+                <span aria-hidden="true" className="w-3 h-3 rounded-full shrink-0" style={{ backgroundColor: COLORS[index] }} />
+                <span className="min-w-0 break-words">{era.name} {era.value}%</span>
+              </li>
+            ))}
+          </ul>
         </motion.div>
       </main>
     </div>
